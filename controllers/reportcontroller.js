@@ -35,19 +35,16 @@ exports.getInventoryReport = async (req, res) => {
   }
 };
 const Transaction = require('../models/transactionSchema');
+const mongoose = require('mongoose'); // Import mongoose to use ObjectId
 
 exports.getTransactionsReport = async (req, res) => {
   try {
-    const { startDate, endDate } = req.query;
+    const businessObjectId = new mongoose.Types.ObjectId(req.user.businessId);
 
     const pipeline = [
       {
         $match: {
-          businessId: req.user.businessId,
-          date: {
-            $gte: new Date(startDate),
-            $lte: new Date(endDate)
-          }
+          businessId: businessObjectId, // Use the converted ObjectId here
         }
       },
       
