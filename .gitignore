@@ -1,2 +1,10 @@
+# Node.js
+#
+# Ignore dependencies:
+/node_modules
+
+# Environment variables
 .env
-.node_modules
+# Key files (your generated RSA keys)
+private_key.pem
+public_key.pem
